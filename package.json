@@ -1,5 +1,5 @@
 {
-  "name": "subtitles-srt-fix",
+  "name": "diacritfix",
   "version": "1.0.0",
   "description": "Detect encoding and fix Romanian characters in .srt subtitle files",
   "type": "module",
