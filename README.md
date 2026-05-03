@@ -12,26 +12,12 @@ Small Node.js tool that **detects encoding**, **normalises** Romanian letters in
 npm install
 ```
 
-Optional global CLI name on your PATH (from this directory):
-
-```bash
-npm link
-```
-
-That exposes the **`fix-srt`** command (see [`package.json`](package.json) `"bin"`).
-
 ## Usage
 
 ### Command line
 
 ```bash
 node src/cli.mjs path/to/subtitles.srt
-```
-
-After `npm link`:
-
-```bash
-fix-srt path/to/subtitles.srt
 ```
 
 The programme **overwrites the given file**. Make a copy first if you need the original bytes unchanged.
