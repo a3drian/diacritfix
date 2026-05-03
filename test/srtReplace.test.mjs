@@ -9,7 +9,7 @@ import { romanianPresetPairs } from "../src/presets/romanianCp1250.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 test("Romanian preset replaces only cue text lines", () => {
-  const input = readFileSync(join(__dirname, "fixtures/preset-sample.srt"), "utf8");
+  const input = readFileSync(join(__dirname, "fixtures/sample_preset.srt"), "utf8");
   const rules = mergeReplacementRules(romanianPresetPairs, []);
   const out = replaceSrtText(input, rules);
 

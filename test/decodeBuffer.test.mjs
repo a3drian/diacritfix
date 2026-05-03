@@ -27,6 +27,6 @@ test("decodeBuffer + preset normalizes MARŢIANUL from ISO-8859-2 byte 0xDE", ()
 });
 
 test("decodeBuffer reads project example.srt without error", () => {
-  const buf = readFileSync(join(root, "example.srt"));
+  const buf = readFileSync(join(root, "test/fixtures/sample_the-martian.srt"));
   assert.doesNotThrow(() => decodeBuffer(buf));
 });
