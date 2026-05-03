@@ -1,6 +1,6 @@
 # Diacritfix
 
-Small Node.js tool that **detects encoding**, **normalizes Romanian letters** in subtitle **cue text**, and writes the file back as **UTF-8** under the **same path** (via a temporary file and rename).
+Small Node.js tool that **detects encoding**, **normalises** Romanian letters in subtitle **cue text**, and writes the file back as **UTF-8** under the **same path** (via a temporary file and rename).
 
 ## Requirements
 
@@ -12,13 +12,38 @@ Small Node.js tool that **detects encoding**, **normalizes Romanian letters** in
 npm install
 ```
 
+Optional global CLI name on your PATH (from this directory):
+
+```bash
+npm link
+```
+
+That exposes the **`fix-srt`** command (see [`package.json`](package.json) `"bin"`).
+
 ## Usage
+
+### Command line
 
 ```bash
 node src/cli.mjs path/to/subtitles.srt
 ```
 
-The program **overwrites the given file**. Make a copy first if you need the original bytes unchanged.
+After `npm link`:
+
+```bash
+fix-srt path/to/subtitles.srt
+```
+
+The programme **overwrites the given file**. Make a copy first if you need the original bytes unchanged.
+
+### Windows (drag and drop)
+
+Double-click is not enough—you must drop a file onto the batch script:
+
+1. Drag an `.srt` file onto **[`fix-srt.bat`](fix-srt.bat)** in this repo (same folder as `src`).
+2. **`node`** must be on your PATH (same as running from Command Prompt).
+3. The script switches to its own directory so `src\cli.mjs` resolves correctly.
+4. On success it prints a short confirmation and **`pause`**s so the window stays open; on failure it **`pause`**s so you can read the error.
 
 ## Behaviour
 

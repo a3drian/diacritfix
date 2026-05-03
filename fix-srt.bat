@@ -12,5 +12,5 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo OK - subtitles updated: "%~1"
+echo OK - subtitle file updated: "%~1"
 pause

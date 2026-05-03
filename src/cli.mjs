@@ -43,7 +43,7 @@ function atomicWriteFile(destPath, buffer) {
 function main() {
   const inputPath = process.argv[2];
   if (!inputPath || process.argv.length > 3) {
-    console.error("Usage: srt-fix <file.srt>");
+    console.error("Usage: fix-srt <file.srt>");
     process.exitCode = 1;
     return;
   }

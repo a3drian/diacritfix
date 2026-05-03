@@ -1,10 +1,10 @@
 {
   "name": "diacritfix",
   "version": "1.0.0",
-  "description": "Detect encoding and fix Romanian characters in .srt subtitle files",
+  "description": "Detect encoding and normalise Romanian characters in .srt subtitle files",
   "type": "module",
   "bin": {
-    "srt-fix": "./src/cli.mjs"
+    "fix-srt": "./src/cli.mjs"
   },
   "scripts": {
     "test": "node --test"

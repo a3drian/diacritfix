@@ -13,7 +13,7 @@ function applyReplacementRules(text, rules) {
 }
 
 /**
- * Merge preset + optional JSON pairs; later entries win for the same `from`.
+ * Merge preset pairs with extra `{ from, to }` pairs; later entries win for the same `from`.
  * Rules sorted by `from.length` descending.
  */
 export function mergeReplacementRules(presetPairs, extraPairs) {
@@ -23,27 +23,6 @@ export function mergeReplacementRules(presetPairs, extraPairs) {
   const merged = [...map.entries()].map(([from, to]) => ({ from, to }));
   merged.sort((a, b) => b.from.length - a.from.length);
   return merged;
-}
-
-export function parseMapJson(jsonText) {
-  const data = JSON.parse(jsonText);
-  if (Array.isArray(data)) {
-    return data.map((row) => {
-      if (row && typeof row.from === "string" && typeof row.to === "string") {
-        return { from: row.from, to: row.to };
-      }
-      throw new Error('Map array entries must be { "from": "...", "to": "..." }');
-    });
-  }
-  if (data && typeof data === "object") {
-    return Object.entries(data).map(([from, to]) => {
-      if (typeof to !== "string") {
-        throw new Error("Map object values must be strings");
-      }
-      return { from, to };
-    });
-  }
-  throw new Error("Map JSON must be an array or object");
 }
 
 /**

@@ -14,7 +14,7 @@ test("decodeBuffer never throws on arbitrary bytes (falls back)", () => {
   assert.doesNotThrow(() => decodeBuffer(buf));
 });
 
-test("decodeBuffer + preset normalizes MARŢIANUL from ISO-8859-2 byte 0xDE", () => {
+test("decodeBuffer + preset normalises MARŢIANUL from ISO-8859-2 byte 0xDE", () => {
   const buf = Buffer.concat([
     Buffer.from("1\n00:00:00,000 --> 00:00:01,000\nMAR", "latin1"),
     Buffer.from([0xde]),
@@ -26,7 +26,7 @@ test("decodeBuffer + preset normalizes MARŢIANUL from ISO-8859-2 byte 0xDE", ()
   assert.match(out, /MAR\u021aIANUL/u);
 });
 
-test("decodeBuffer reads project example.srt without error", () => {
+test("decodeBuffer reads sample_the-martian fixture without error", () => {
   const buf = readFileSync(join(root, "test/fixtures/sample_the-martian.srt"));
   assert.doesNotThrow(() => decodeBuffer(buf));
 });
